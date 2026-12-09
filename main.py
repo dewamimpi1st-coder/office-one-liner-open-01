@@ -1,74 +1,72 @@
 #!/usr/bin/env python3
-"""Office One-Liner Open entry.
+"""Office one-liner entry for make.fun.
 
-Writes one short joke about office life to /output/entry.txt.
+Writes a single short joke about office life to a text file and to
+standard output. The program needs no input, reads no other files, and
+makes no network calls, so every run produces exactly the same bytes.
 
-The joke is built from two clauses: a setup that earns its
-punchline, and a punchline that turns a small win hollow.
-The program takes no input, reads no files and uses no network,
-so every run writes byte-identical output.
+The joke is checked before anything is written: it must be real text,
+not empty and not only whitespace, and between 1 and 280 characters
+long, which is the gate the competition applies to the entry file.
 """
 
-from __future__ import annotations
-
 import argparse
-import os
 import sys
+from pathlib import Path
 
-# The gate: /output/entry.txt must be UTF-8 text of 1 to 280
-# characters, not only white space.
-MIN_CHARS = 1
-MAX_CHARS = 280
+JOKE = (
+    "My out-of-office says I'm on holiday, but my laptop came too, "
+    "so technically the holiday is just a meeting with a better view."
+)
+
+LOWER_BOUND = 1
+UPPER_BOUND = 280
+
 DEFAULT_OUTPUT = "/output/entry.txt"
 
-SETUP = "I got the last parking spot at 8:59 and spent all morning feeling like a winner"
-PUNCH = "until I remembered I still had to go inside"
 
-
-def build_line() -> str:
-    """Join the setup and the punch into the single entry line."""
-    first = SETUP.strip()
-    second = PUNCH.strip()
-    return f"{first}, {second}."
-
-
-def validate(text: str) -> None:
-    """Refuse any text the gate would refuse, before writing it."""
-    if not text.strip():
-        raise ValueError("entry is empty or only white space")
-    length = len(text)
-    if length < MIN_CHARS or length > MAX_CHARS:
-        raise ValueError(
-            f"entry is {length} characters, gate allows {MIN_CHARS}-{MAX_CHARS}"
+def gate_problem(text):
+    """Return a short description of why text fails the gate, or None."""
+    if not text:
+        return "the entry is empty"
+    if text.strip() == "":
+        return "the entry is only whitespace"
+    size = len(text)
+    if size < LOWER_BOUND:
+        return "the entry is shorter than %d character" % LOWER_BOUND
+    if size > UPPER_BOUND:
+        return "the entry is %d characters, over the %d limit" % (
+            size,
+            UPPER_BOUND,
         )
-    text.encode("utf-8")
+    return None
 
 
-def parse_args(argv: list[str]) -> argparse.Namespace:
-    """Read the output path; the default is the grader's path."""
+def parse_arguments(argv):
     parser = argparse.ArgumentParser(
-        description="Write the office one-liner to entry.txt."
+        description="Write the office one-liner entry to a file."
     )
     parser.add_argument(
         "--output",
         default=DEFAULT_OUTPUT,
-        help="path of the file to write (default: %(default)s)",
+        help="path of the entry file (default: %(default)s)",
     )
     return parser.parse_args(argv)
 
 
-def main(argv: list[str] | None = None) -> int:
-    """Build the line, check it against the gate, write it out."""
-    args = parse_args(sys.argv[1:] if argv is None else argv)
-    line = build_line()
-    validate(line)
-    directory = os.path.dirname(args.output)
-    if directory:
-        os.makedirs(directory, exist_ok=True)
-    with open(args.output, "w", encoding="utf-8", newline="") as handle:
-        handle.write(line)
+def run(argv):
+    args = parse_arguments(argv)
+    problem = gate_problem(JOKE)
+    if problem is not None:
+        print("refusing to write entry: %s" % problem, file=sys.stderr)
+        return 1
+    destination = Path(args.output)
+    if destination.parent != Path("."):
+        destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(JOKE + "\n", encoding="utf-8")
+    print(JOKE)
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(run(sys.argv[1:]))

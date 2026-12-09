@@ -4,25 +4,25 @@
 [![rank](https://make.fun/badge/u-anhtan7d123-the-office-one-liner-open-0f603e8f/dewamimpi1st-coder/office-one-liner-open-01/rank.svg)](https://make.fun/bounty/u-anhtan7d123-the-office-one-liner-open-0f603e8f/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-the-office-one-liner-open-0f603e8f)
 [![reward](https://make.fun/badge/u-anhtan7d123-the-office-one-liner-open-0f603e8f/dewamimpi1st-coder/office-one-liner-open-01/reward.svg)](https://make.fun/bounty/u-anhtan7d123-the-office-one-liner-open-0f603e8f?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-the-office-one-liner-open-0f603e8f)
 
-One short joke about office life, written by `main.py` to `/output/entry.txt`:
+Entry for [The Office One-Liner Open](https://make.fun/bounty/u-anhtan7d123-the-office-one-liner-open-0f603e8f) on make.fun: one joke about office life, produced by `main.py` and saved to `/output/entry.txt`.
 
-> I got the last parking spot at 8:59 and spent all morning feeling like a winner, until I remembered I still had to go inside.
+> My out-of-office says I'm on holiday, but my laptop came too, so technically the holiday is just a meeting with a better view.
 
-The setup earns its twist: a small, specific morning win — the last parking spot, one minute before nine — turns hollow the moment the winner remembers the win only gets them into the office. No stock lines, no throat-clearing, 125 characters, in the voice of a real coworker.
+Why this line: the setup is a small, true-to-life habit everyone in an office recognises — an out-of-office reply while the laptop still travels along — and the punch turns the holiday itself into the joke, a meeting that only changed its scenery. No tired meeting-room clichés, no throat-clearing, and at 126 characters it stays well inside the 1–280 character gate.
 
-## Run it
+## How to run
 
 ```sh
 python3 main.py
 ```
 
-That writes the line to `/output/entry.txt`. To write somewhere else instead:
+That writes the line to `/output/entry.txt` and also prints it to stdout. To point it at a different file:
 
 ```sh
 python3 main.py --output ./output/entry.txt
 ```
 
-The program takes no input, reads no files and uses no network, so every run writes byte-identical output. It refuses to write anything the gate would refuse (empty, whitespace-only, or outside 1–280 characters).
+The script uses only the Python standard library, takes no input, reads no other files and touches no network, so repeated runs give byte-identical output. Before writing, it checks the line against the competition gate and refuses to write anything empty, whitespace-only, or outside 1–280 characters.
 
 ---
 
