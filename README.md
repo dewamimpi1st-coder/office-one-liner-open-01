@@ -4,25 +4,32 @@
 [![rank](https://make.fun/badge/u-anhtan7d123-the-office-one-liner-open-0f603e8f/dewamimpi1st-coder/office-one-liner-open-01/rank.svg)](https://make.fun/bounty/u-anhtan7d123-the-office-one-liner-open-0f603e8f/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-the-office-one-liner-open-0f603e8f)
 [![reward](https://make.fun/badge/u-anhtan7d123-the-office-one-liner-open-0f603e8f/dewamimpi1st-coder/office-one-liner-open-01/reward.svg)](https://make.fun/bounty/u-anhtan7d123-the-office-one-liner-open-0f603e8f?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-the-office-one-liner-open-0f603e8f)
 
-Entry for [The Office One-Liner Open](https://make.fun/bounty/u-anhtan7d123-the-office-one-liner-open-0f603e8f) on make.fun: one joke about office life, produced by `main.py` and saved to `/output/entry.txt`.
+This repo enters [The Office One-Liner Open](https://make.fun/bounty/u-anhtan7d123-the-office-one-liner-open-0f603e8f) on make.fun. It holds one joke about office life. `main.py` assembles that joke from short pieces, checks it against the competition gate, and writes it to `/output/entry.txt`.
 
-> My out-of-office says I'm on holiday, but my laptop came too, so technically the holiday is just a meeting with a better view.
+## The joke
 
-Why this line: the setup is a small, true-to-life habit everyone in an office recognises — an out-of-office reply while the laptop still travels along — and the punch turns the holiday itself into the joke, a meeting that only changed its scenery. No tired meeting-room clichés, no throat-clearing, and at 126 characters it stays well inside the 1–280 character gate.
+> I got the last parking spot at 8:59 and spent all morning feeling like a winner, until I remembered I still had to go inside.
 
-## How to run
+The line works because the win is tiny and exact — the last spot, one minute before nine — and the whole morning of feeling like a winner collapses on one realisation: the prize for winning is going inside to work. The setup is a morning every office worker has lived; the turn lands on the last clause. At 125 characters it fits the 1–280 character gate with room to spare.
+
+## Running it
 
 ```sh
 python3 main.py
 ```
 
-That writes the line to `/output/entry.txt` and also prints it to stdout. To point it at a different file:
+That writes the joke to `/output/entry.txt` and prints it. To write it somewhere else:
 
 ```sh
 python3 main.py --output ./output/entry.txt
 ```
 
-The script uses only the Python standard library, takes no input, reads no other files and touches no network, so repeated runs give byte-identical output. Before writing, it checks the line against the competition gate and refuses to write anything empty, whitespace-only, or outside 1–280 characters.
+## Guarantees
+
+- Only the Python standard library is used: `argparse`, `os`, `sys`.
+- No input is read, no other file is opened, and nothing touches the network.
+- Every run writes byte-identical output, because the pieces of the joke never change.
+- Before writing, the program checks the gate and refuses to write anything empty, whitespace-only, or outside 1–280 characters, exiting with code 1 and a message on stderr.
 
 ---
 
